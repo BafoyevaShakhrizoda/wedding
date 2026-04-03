@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation</title>
+  <style>
+    /* Umumiy sozlamalar */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      scroll-behavior: smooth;
+      background: #fff;
+      color: #b30000;
+      overflow-x: hidden;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Sharqona naqshlar */
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('pattern.png') repeat;
+      opacity: 0.05;
+      z-index: -1;
+    }
+
+    /* Animatsiyali strelka */
+    .arrow {
+      position: absolute;
+      bottom: 20px;
+      font-size: 2.5rem;
+      animation: bounce 1.5s infinite;
+      color: #b30000;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Ismlar */
+    .names {
+      font-size: 3rem;
+      font-weight: bold;
+      animation: fadeInDown 2s ease-in-out;
+    }
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Sanalar */
+    .dates {
+      font-size: 1.8rem;
+      margin-top: 15px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.1);}
+      100% {transform: scale(1);}
+    }
+
+    /* Kalendar */
+    .calendar {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      font-size: 1.5rem;
+      background: #fff0f0;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(179,0,0,0.3);
+    }
+
+    /* Taklif xati */
+    .invite {
+      background: linear-gradient(135deg, #fff, #ffe6e6);
+      padding: 20px;
+      margin: 15px;
+      border: 2px solid #b30000;
+      border-radius: 15px;
+      animation: slideIn 1.5s ease-in-out;
+    }
+    @keyframes slideIn {
+      from {opacity: 0; transform: translateX(-100px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+
+    /* Location */
+    .location {
+      margin: 20px;
+      animation: zoomIn 2s ease-in-out;
+    }
+    .location img {
+      max-width: 90%;
+      border-radius: 15px;
+      border: 3px solid #b30000;
+      box-shadow: 0 0 20px rgba(179,0,0,0.5);
+    }
+    @keyframes zoomIn {
+      from {transform: scale(0.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    /* Countdown */
+    .countdown {
+      font-size: 2rem;
+      margin-top: 20px;
+      background: #fff0f0;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(179,0,0,0.3);
+    }
+
+    /* Karta */
+    .card {
+      border: 2px dashed #b30000;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 15px;
+      font-size: 1.5rem;
+      background: #fff;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Footer */
+    footer {
+      background: #b30000;
+      color: #fff;
+      padding: 20px;
+      font-size: 1.2rem;
+    }
+    .signature {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.8rem;
+      color: gold;
+      text-shadow: 2px 2px 5px #000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <section id="welcome">
+    <h1>Sizga taklifnoma bor!</h1>
+    <div class="arrow">&#8595;</div>
+  </section>
+
+  <!-- Page 2 -->
+  <section id="names" style="background:url('your-image.jpg') center/cover no-repeat;">
+    <div class="names">Hakimjon & Obidaxon</div>
+    <div class="dates">26.04.2026<br>29.04.2026</div>
+  </section>
+
+  <!-- Page 3 -->
+  <section id="calendar">
+    <h2>Kalendar</h2>
+    <div class="calendar">
+      <div>📅 26.04.2026</div>
+      <div>📅 29.04.2026</div>
+    </div>
+  </section>
+
+  <!-- Page 4 -->
+  <section id="invites">
+    <h2>Taklif xati</h2>
+    <div class="invite">26.04.2026 kuni bo‘lib o‘tadigan to‘yga taklif etamiz!</div>
+    <div class="invite">29.04.2026 kuni bo‘lib o‘tadigan to‘yga taklif etamiz!</div>
+  </section>
+
+  <!-- Page 5 -->
+  <section id="location">
+    <h2>Joylashuv</h2>
+    <div class="location">
+      <img src="toyxona.jpg" alt="To‘yxona rasmi">
+      <p>To‘yxona manzili: ...</p>
+    </div>
+    <div class="location">
+      <img src="toyxona2.jpg" alt="To‘yxona rasmi">
+      <p>To‘yxona manzili: ...</p>
+    </div>
+  </section>
+
+  <!-- Page 6 -->
+  <section id="countdown">
+    <h2>Teskari sanoq</h2>
+    <div class="countdown" id="timer"></div>
+  </section>
+
+  <!-- Page 7 -->
+  <section id="card">
+    <h2>To‘yona uchun</h2>
+    <div class="card">💳 Karta raqami: 8600 XXXX XXXX XXXX</div>
+  </section>
+
+  <!-- Page 8 -->
+  <section id="closing">
+    <h2>Sizni kutib qolamiz!</h2>
+  </section>
+
+  <footer>
+    <div class="signature">Created by Shahrizoda</div>
+  </footer>
+
+  <audio autoplay loop>
+    <source src="wedding-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Countdown timer
+    const targetDate = new Date("April 26, 2026 00:00:00").getTime();
+    const timerElement = document.getElementById("timer");
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      if(distance < 0){
+        timerElement.innerHTML = "To‘y kuni keldi!";
+        return;
+      }
+      const days = Math.floor(distance / (1000*60*60*24));
+      const hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+      const minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+      const seconds = Math.floor((distance % (1000*60))/1000);
+      timerElement.innerHTML = `${days} kun ${hours} soat ${minutes} daqiqa ${seconds} soniya qoldi`;
+    }, 1000);
+
+    // Smooth scroll effect
+    document.querySelectorAll('.arrow').forEach(arrow=>{
+      arrow.addEventListener('click', ()=>{
+        window.scrollBy({top: window.innerHeight, behavior:'smooth'});
+Mana siz so‘ragan wedding taklifnoma ilovasi uchun **yanada kuchaytirilgan CSS va JavaScript** bilan to‘liq kod. Bu versiyada nafis animatsiyalar, sharqona naqshlar, rang palitrasi (qizil va oq), musiqali fon va interaktiv elementlar qo‘shilgan.  
+
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation</title>
+  <style>
+    /* Umumiy sozlamalar */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      scroll-behavior: smooth;
+      background: #fff;
+      color: #b30000;
+      overflow-x: hidden;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Sharqona naqshlar */
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('pattern.png') repeat;
+      opacity: 0.05;
+      z-index: -1;
+    }
+
+    /* Animatsiyali strelka */
+    .arrow {
+      position: absolute;
+      bottom: 20px;
+      font-size: 2.5rem;
+      animation: bounce 1.5s infinite;
+      color: #b30000;
+      cursor: pointer;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Ismlar */
+    .names {
+      font-size: 3rem;
+      font-weight: bold;
+      animation: fadeInDown 2s ease-in-out;
+    }
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Sanalar */
+    .dates {
+      font-size: 1.8rem;
+      margin-top: 15px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.1);}
+      100% {transform: scale(1);}
+    }
+
+    /* Kalendar */
+    .calendar {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      font-size: 1.5rem;
+      background: #fff0f0;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(179,0,0,0.3);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Taklif xati */
+    .invite {
+      background: linear-gradient(135deg, #fff, #ffe6e6);
+      padding: 20px;
+      margin: 15px;
+      border: 2px solid #b30000;
+      border-radius: 15px;
+      animation: slideIn 1.5s ease-in-out;
+    }
+    @keyframes slideIn {
+      from {opacity: 0; transform: translateX(-100px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+
+    /* Location */
+    .location {
+      margin: 20px;
+      animation: zoomIn 2s ease-in-out;
+    }
+    .location img {
+      max-width: 90%;
+      border-radius: 15px;
+      border: 3px solid #b30000;
+      box-shadow: 0 0 20px rgba(179,0,0,0.5);
+      transition: transform 0.5s;
+    }
+    .location img:hover {
+      transform: scale(1.05);
+    }
+    @keyframes zoomIn {
+      from {transform: scale(0.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    /* Countdown */
+    .countdown {
+      font-size: 2rem;
+      margin-top: 20px;
+      background: #fff0f0;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(179,0,0,0.3);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Karta */
+    .card {
+      border: 2px dashed #b30000;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 15px;
+      font-size: 1.5rem;
+      background: #fff;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Footer */
+    footer {
+      background: #b30000;
+      color: #fff;
+      padding: 20px;
+      font-size: 1.2rem;
+    }
+    .signature {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.8rem;
+      color: gold;
+      text-shadow: 2px 2px 5px #000;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from {text-shadow: 0 0 5px gold;}
+      to {text-shadow: 0 0 20px gold;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <section id="welcome">
+    <h1>Sizga taklifnoma bor!</h1>
+    <div class="arrow">&#8595;</div>
+  </section>
+
+  <!-- Page 2 -->
+  <section id="names" style="background:url('your-image.jpg') center/cover no-repeat;">
+    <div class="names">Hakimjon & Obidaxon</div>
+    <div class="dates">26.04.2026<br>29.04.2026</div>
+  </section>
+
+  <!-- Page 3 -->
+  <section id="calendar">
+    <h2>Kalendar</h2>
+    <div class="calendar">
+      <div>📅 26.04.2026</div>
+      <div>📅 29.04.2026</div>
+    </div>
+  </section>
+
+  <!-- Page 4 -->
+  <section id="invites">
+    <h2>Taklif xati</h2>
+    <div class="invite">26.04.2026 kuni bo‘lib o‘tadigan to‘yga taklif etamiz!</div>
+    <div class="invite">29.04.2026 kuni bo‘lib o‘tadigan to‘yga taklif etamiz!</div>
+  </section>
+
+  <!-- Page 5 -->
+  <section id="location">
+    <h2>Joylashuv</h2>
+    <div class="location">
+      <img src="toyxona.jpg" alt="To‘yxona rasmi">
+      <p>To‘yxona manzili: ...</p>
+    </div>
+    <div class="location">
+      <img src="toyxona2.jpg" alt="To‘yxona rasmi">
+      <p>To‘yxona manzili: ...</p>
+    </div>
+  </section>
+
+  <!-- Page 6 -->
+  <section id="countdown">
+    <h2>Teskari sanoq</h2>
+    <div class="countdown" id="timer"></div>
+  </section>
+
+  <!-- Page 7 -->
+  <section id="card">
+    <h2>To‘yona uchun</h2>
+    <div class="card">💳 Karta raqami: 8600 XXXX XXXX XXXX</div>
+  </section>
+
+  <!-- Page 8 -->
+  <section id="closing">
+    <h2>Sizni kutib qolamiz!</h2>
+  </section>
+
+  <footer>
+    <div class="signature">Created by Shahrizoda</div>
+  </footer>
+
+  <audio autoplay loop>
+    <source src="wedding-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Countdown timer
+    const targetDate = new Date("April 26, 2026 00:00:00").getTime();
+    const timerElement = document.getElementById("timer");
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      if(distance < 0){
+        timerElement.innerHTML = "To‘y kuni keldi!";
+        return;
+      }
+      const days = Math.floor(distance / (1000*60*60*24));
+      const hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+      const minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+      const seconds = Math.floor((distance % (1000*60))/1000);
+      timerElement.innerHTML = `${days} kun ${hours} soat ${minutes} daqiqa ${seconds} soniya qoldi
