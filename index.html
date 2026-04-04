@@ -493,6 +493,13 @@ mBtn.addEventListener('click', e => {
     mBtn.classList.add('on');
   }
 });
+const audio = document.getElementById('aud');
+
+document.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play();
+    }
+}, { once: true });
 
 /* CALENDAR  */
 (function(){
