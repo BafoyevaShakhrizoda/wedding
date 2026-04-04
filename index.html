@@ -459,47 +459,50 @@ document.getElementById('locImg1').src = 'data:image/jpeg;base64,' + LOC_B64;
 document.getElementById('locImg2').src = 'data:image/jpeg;base64,' + LOC_B64;
 
 /* MUSIC */
+/* MUSIC ELEMENTLARI */
 const aud = document.getElementById('aud');
 const mBtn = document.getElementById('mBtn');
-let pl = false;
+let isPlaying = false;
 
-const startMusic = () => {
-  aud.play().then(() => {
-    pl = true;
-    mBtn.textContent = '♫';
-    mBtn.classList.add('on');
-    console.log("Musiqa boshlandi");
-  }).catch(err => {
-    console.log("Avtomatik ijro bloklandi, foydalanuvchi bosishi kutilmoqda.");
-  });
-  document.removeEventListener('touchstart', startMusic);
-  document.removeEventListener('click', startMusic);
+// Musiqani boshlash funksiyasi
+const handleStartMusic = () => {
+  if (!isPlaying) {
+    aud.play().then(() => {
+      isPlaying = true;
+      if (mBtn) {
+        mBtn.textContent = '♫';
+        mBtn.classList.add('on');
+      }
+    }).catch(err => {
+      console.log("Avtomatik ijro hali ham bloklangan:", err);
+    });
+  }
+  // Bir marta ishlagandan keyin eventlarni tozalaymiz
+  document.removeEventListener('click', handleStartMusic);
+  document.removeEventListener('touchstart', handleStartMusic);
 };
 
-document.addEventListener('click', startMusic, {once: true});
-document.addEventListener('touchstart', startMusic, {once: true});
+// Ham Android, ham iOS uchun ekranga tekkanda musiqani yoqish
+document.addEventListener('click', handleStartMusic, { once: true });
+document.addEventListener('touchstart', handleStartMusic, { once: true });
 
-mBtn.addEventListener('click', e => {
-  e.stopPropagation();
-  if(pl) {
-    aud.pause();
-    pl = false;
-    mBtn.textContent = '♪';
-    mBtn.classList.remove('on');
-  } else {
-    aud.play();
-    pl = true;
-    mBtn.textContent = '♫';
-    mBtn.classList.add('on');
-  }
-});
-const audio = document.getElementById('aud');
-
-document.addEventListener('click', () => {
-    if (audio.paused) {
-        audio.play();
+// Tugma (mBtn) bosilganda musiqani boshqarish (Pause/Play)
+if (mBtn) {
+  mBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); // Ekranga berilgan click eventini to'xtatadi
+    if (isPlaying) {
+      aud.pause();
+      isPlaying = false;
+      mBtn.textContent = '♪';
+      mBtn.classList.remove('on');
+    } else {
+      aud.play();
+      isPlaying = true;
+      mBtn.textContent = '♫';
+      mBtn.classList.add('on');
     }
-}, { once: true });
+  });
+}
 
 /* CALENDAR  */
 (function(){
